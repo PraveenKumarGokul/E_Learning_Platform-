@@ -1,0 +1,443 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Dashboard – BioGenAI</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Poppins:wght@400;600;700;800&display=swap"
+        rel="stylesheet" />
+    <link rel="stylesheet" href="styles/main.css" />
+    <link rel="stylesheet" href="styles/dashboard.css" />
+</head>
+
+<body>
+
+    <!-- Notification Container -->
+    <div class="notification-container" id="notifContainer"></div>
+
+    <!-- Page Transition -->
+    <div class="page-transition" id="pageTransition">
+        <div class="page-transition-logo">BioGen<span class="logo-accent">AI</span></div>
+    </div>
+
+    <!-- Navbar -->
+    <nav class="navbar" id="navbar">
+        <div class="nav-container">
+            <a href="index.html" class="nav-logo">
+                <div class="logo-icon">
+                    <svg viewBox="0 0 40 40" fill="none">
+                        <circle cx="20" cy="20" r="18" stroke="url(#lg1)" stroke-width="2" />
+                        <path d="M14 12 Q20 8 26 12 L26 20 Q20 24 14 20 Z" fill="url(#lg1)" opacity="0.6" />
+                        <path d="M14 20 Q20 16 26 20 L26 28 Q20 32 14 28 Z" fill="url(#lg2)" opacity="0.8" />
+                        <defs>
+                            <linearGradient id="lg1" x1="0%" y1="0%" x2="100%" y2="100%">
+                                <stop offset="0%" stop-color="#00fff0" />
+                                <stop offset="100%" stop-color="#7c3aed" />
+                            </linearGradient>
+                            <linearGradient id="lg2" x1="0%" y1="0%" x2="100%" y2="100%">
+                                <stop offset="0%" stop-color="#10b981" />
+                                <stop offset="100%" stop-color="#0ea5e9" />
+                            </linearGradient>
+                        </defs>
+                    </svg>
+                </div>
+                <span class="logo-text">BioGen<span class="logo-accent">AI</span></span>
+            </a>
+            <div class="nav-center-search">
+                <div class="search-box">
+                    <span class="search-icon">🔍</span>
+                    <input type="text" placeholder="Search topics, modules..." class="search-input" id="globalSearch" />
+                </div>
+            </div>
+            <div class="nav-right">
+                <button class="nav-icon-btn" id="notifBtn" title="Notifications">
+                    🔔
+                    <span class="notif-dot"></span>
+                </button>
+                <button class="theme-toggle" id="themeToggle" aria-label="Toggle theme">
+                    <span class="theme-icon sun">☀️</span>
+                    <span class="theme-icon moon">🌙</span>
+                </button>
+                <a href="profile.html" class="nav-user-avatar" id="navUserAvatar" title="Profile">BG</a>
+                <button class="hamburger" id="hamburger"><span></span><span></span><span></span></button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- App Layout -->
+    <div class="app-layout">
+        <!-- Sidebar -->
+        <aside class="sidebar" id="sidebar">
+            <nav class="sidebar-nav">
+                <div class="sidebar-section-label">Main</div>
+                <a href="dashboard.html" class="nav-item active">
+                    <span class="nav-icon">🏠</span>
+                    Dashboard
+                </a>
+                <a href="path.html" class="nav-item">
+                    <span class="nav-icon">🗺️</span>
+                    Learning Path
+                </a>
+                <a href="learning.html" class="nav-item">
+                    <span class="nav-icon">📚</span>
+                    AI Tutor
+                </a>
+                <a href="quiz.html" class="nav-item">
+                    <span class="nav-icon">🎯</span>
+                    Quiz & Assessment
+                    <span class="nav-badge">3</span>
+                </a>
+                <a href="analytics.html" class="nav-item">
+                    <span class="nav-icon">📊</span>
+                    Analytics
+                </a>
+
+                <div class="sidebar-section-label">Tools</div>
+                <a href="#" class="nav-item"
+                    onclick="showNotif('success','PDF Generated','Your notes have been downloaded.')">
+                    <span class="nav-icon">📄</span>
+                    Download Notes
+                </a>
+                <a href="#" class="nav-item">
+                    <span class="nav-icon">🏆</span>
+                    Achievements
+                </a>
+                <a href="settings.html" class="nav-item">
+                    <span class="nav-icon">⚙️</span>
+                    Settings
+                </a>
+            </nav>
+            <div class="sidebar-bottom">
+                <div class="xp-info">
+                    <div class="flex justify-between items-center mb-8 text-sm">
+                        <span class="text-muted">Level 7 – Biologist</span>
+                        <span class="text-cyan font-semibold">2,450 XP</span>
+                    </div>
+                    <div class="xp-bar-container">
+                        <div class="xp-bar-fill" style="width: 68%"></div>
+                    </div>
+                    <div class="flex justify-between mt-8 text-xs text-muted">
+                        <span>2,450</span>
+                        <span>3,600 to Level 8</span>
+                    </div>
+                </div>
+                <div class="user-profile" style="margin-top: 12px;">
+                    <div class="user-avatar" id="sideUserAvatar">BG</div>
+                    <div class="user-info">
+                        <div class="user-name" id="sideUserName">Learner</div>
+                        <div class="user-level" id="sideUserLevel">Signed in</div>
+                    </div>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Main Dashboard Content -->
+        <main class="main-content" id="mainContent">
+            <!-- Welcome Header -->
+            <div class="dashboard-header">
+                <div class="welcome-section">
+                    <h1 class="welcome-text" id="welcomeHeading">Welcome back 👋</h1>
+                    <p class="welcome-sub" id="aiGreeting">Analyzing your learning patterns... Let me suggest today's
+                        focus.</p>
+                    <div class="ai-greeting-box glass-card" id="aiSuggestionBox">
+                        <div class="ai-icon">🤖</div>
+                        <div class="ai-text">
+                            <span id="aiTypedText"></span><span class="cursor-blink">|</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="header-widgets">
+                    <div class="streak-widget glass-card">
+                        <div class="streak-fire">🔥</div>
+                        <div>
+                            <div class="streak-num">14</div>
+                            <div class="streak-label">Day Streak</div>
+                        </div>
+                    </div>
+                    <div class="badge-widget glass-card">
+                        <div class="badge-icon">🏅</div>
+                        <div>
+                            <div class="badge-num">12</div>
+                            <div class="badge-label">Badges</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Stats Row -->
+            <div class="stats-row">
+                <div class="stat-card glass-card">
+                    <div class="stat-icon" style="background: rgba(0,255,240,0.1);">📚</div>
+                    <div class="stat-body">
+                        <div class="stat-val">18 / 50</div>
+                        <div class="stat-desc">Modules Completed</div>
+                    </div>
+                    <div class="stat-trend up">↑ 3 this week</div>
+                </div>
+                <div class="stat-card glass-card">
+                    <div class="stat-icon" style="background: rgba(16,185,129,0.1);">⚡</div>
+                    <div class="stat-body">
+                        <div class="stat-val">4.2 hrs</div>
+                        <div class="stat-desc">Learning This Week</div>
+                    </div>
+                    <div class="stat-trend up">↑ 0.8hrs</div>
+                </div>
+                <div class="stat-card glass-card">
+                    <div class="stat-icon" style="background: rgba(124,58,237,0.1);">🎯</div>
+                    <div class="stat-body">
+                        <div class="stat-val">87%</div>
+                        <div class="stat-desc">Avg Quiz Score</div>
+                    </div>
+                    <div class="stat-trend up">↑ 5%</div>
+                </div>
+                <div class="stat-card glass-card">
+                    <div class="stat-icon" style="background: rgba(14,165,233,0.1);">🧬</div>
+                    <div class="stat-body">
+                        <div class="stat-val">2,450</div>
+                        <div class="stat-desc">XP Earned</div>
+                    </div>
+                    <div class="stat-trend up">↑ 350 today</div>
+                </div>
+            </div>
+
+            <!-- Main Grid -->
+            <div class="dashboard-grid">
+                <!-- Learning Progress -->
+                <div class="card progress-card">
+                    <div class="card-header">
+                        <span class="card-title">Overall Progress</span>
+                        <span class="badge badge-green">On Track 🎯</span>
+                    </div>
+                    <div class="progress-widget">
+                        <div class="circle-progress" id="mainCircleProgress">
+                            <svg width="160" height="160" viewBox="0 0 160 160">
+                                <circle cx="80" cy="80" r="68" stroke="rgba(255,255,255,0.06)" stroke-width="12"
+                                    fill="none" />
+                                <circle cx="80" cy="80" r="68" stroke="url(#circleGrad)" stroke-width="12" fill="none"
+                                    stroke-dasharray="427.3" stroke-dashoffset="427.3" stroke-linecap="round"
+                                    id="progressCircle" class="progress-arc" />
+                                <defs>
+                                    <linearGradient id="circleGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+                                        <stop offset="0%" stop-color="#00fff0" />
+                                        <stop offset="100%" stop-color="#7c3aed" />
+                                    </linearGradient>
+                                </defs>
+                            </svg>
+                            <div class="progress-text">
+                                <div class="progress-num" id="progressNum">0%</div>
+                                <div class="progress-label">Complete</div>
+                            </div>
+                        </div>
+                        <div class="progress-breakdown">
+                            <div class="breakdown-item">
+                                <span class="breakdown-dot" style="background:var(--neon-green)"></span>
+                                <span>Completed</span>
+                                <span class="ml-auto font-semibold">18</span>
+                            </div>
+                            <div class="breakdown-item">
+                                <span class="breakdown-dot" style="background:var(--neon-blue)"></span>
+                                <span>In Progress</span>
+                                <span class="ml-auto font-semibold">8</span>
+                            </div>
+                            <div class="breakdown-item">
+                                <span class="breakdown-dot" style="background: rgba(255,255,255,0.2)"></span>
+                                <span>Locked</span>
+                                <span class="ml-auto font-semibold">24</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Current Module -->
+                <div class="card current-module-card">
+                    <div class="card-header">
+                        <span class="card-title">Current Module</span>
+                        <span class="badge badge-cyan">In Progress</span>
+                    </div>
+                    <div class="current-module">
+                        <div class="module-hero-icon">✂️</div>
+                        <div class="module-details">
+                            <h3>CRISPR Technology</h3>
+                            <p class="text-secondary text-sm mt-8">Chapter 3: Gene Editing Mechanisms</p>
+                            <div class="module-progress mt-16">
+                                <div class="progress-bar">
+                                    <div class="progress-fill" style="width: 65%"></div>
+                                </div>
+                                <span class="text-sm font-semibold">65%</span>
+                            </div>
+                            <div class="module-actions mt-16">
+                                <a href="learning.html" class="btn btn-primary btn-sm">Continue Learning →</a>
+                                <button class="btn btn-ghost btn-sm"
+                                    onclick="showNotif('info','Flashcards Ready!','12 flashcards generated for CRISPR.')">Generate
+                                    Flashcards</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Weekly Goal -->
+                <div class="card weekly-goal-card">
+                    <div class="card-header">
+                        <span class="card-title">Weekly Learning Goal</span>
+                        <span class="text-sm text-muted">5 of 7 days</span>
+                    </div>
+                    <div class="weekly-days">
+                        <div class="day-dot completed">M</div>
+                        <div class="day-dot completed">T</div>
+                        <div class="day-dot completed">W</div>
+                        <div class="day-dot completed">T</div>
+                        <div class="day-dot completed">F</div>
+                        <div class="day-dot today">S</div>
+                        <div class="day-dot">S</div>
+                    </div>
+                    <div class="goal-progress-bar mt-16">
+                        <div class="flex justify-between text-xs text-muted mb-8">
+                            <span>4.2 / 5 hrs goal</span>
+                            <span>84%</span>
+                        </div>
+                        <div class="progress-bar">
+                            <div class="progress-fill" style="width: 84%; background: var(--grad-green);"></div>
+                        </div>
+                    </div>
+                    <div class="goal-topics mt-16">
+                        <div class="goal-topic done">✅ Cell Biology – 45 min</div>
+                        <div class="goal-topic done">✅ CRISPR Intro – 60 min</div>
+                        <div class="goal-topic pending">⏳ Genetic Engineering – 30 min</div>
+                    </div>
+                </div>
+
+                <!-- AI Recommendation -->
+                <div class="card ai-recommend-card">
+                    <div class="card-header">
+                        <span class="card-title">🤖 AI Recommendation</span>
+                    </div>
+                    <div class="ai-recommend-content">
+                        <div class="recommend-item glass-card recommend-glass"
+                            onclick="window.location.href='learning.html'">
+                            <div class="rec-icon neon-green">🧬</div>
+                            <div class="rec-info">
+                                <div class="rec-title">Genetic Engineering Basics</div>
+                                <div class="rec-meta">Based on your CRISPR progress • 45 min</div>
+                            </div>
+                            <div class="rec-match">98% match</div>
+                        </div>
+                        <div class="recommend-item glass-card recommend-glass"
+                            onclick="window.location.href='learning.html'">
+                            <div class="rec-icon neon-blue">🔬</div>
+                            <div class="rec-info">
+                                <div class="rec-title">PCR Techniques</div>
+                                <div class="rec-meta">Strengthen your lab skills • 30 min</div>
+                            </div>
+                            <div class="rec-match">91% match</div>
+                        </div>
+                        <div class="recommend-item glass-card recommend-glass"
+                            onclick="window.location.href='quiz.html'">
+                            <div class="rec-icon neon-purple">🎯</div>
+                            <div class="rec-info">
+                                <div class="rec-title">Review Quiz: Cell Biology</div>
+                                <div class="rec-meta">Reinforce last week's learning • 20 min</div>
+                            </div>
+                            <div class="rec-match">87% match</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Recent Achievements -->
+                <div class="card achievements-card">
+                    <div class="card-header">
+                        <span class="card-title">Recent Achievements</span>
+                        <a href="#" class="text-sm text-cyan">View All</a>
+                    </div>
+                    <div class="achievements-grid">
+                        <div class="achievement-item glass-card" title="Completed 10 modules">
+                            <div class="achieve-icon">🏆</div>
+                            <div class="achieve-label">Module Master</div>
+                        </div>
+                        <div class="achievement-item glass-card" title="7-day streak">
+                            <div class="achieve-icon">🔥</div>
+                            <div class="achieve-label">7-Day Streak</div>
+                        </div>
+                        <div class="achievement-item glass-card" title="First quiz perfect score">
+                            <div class="achieve-icon">💯</div>
+                            <div class="achieve-label">Perfect Score</div>
+                        </div>
+                        <div class="achievement-item glass-card" title="Biotech pioneer">
+                            <div class="achieve-icon">🧬</div>
+                            <div class="achieve-label">Bio Pioneer</div>
+                        </div>
+                        <div class="achievement-item glass-card locked" title="Locked">
+                            <div class="achieve-icon">🔒</div>
+                            <div class="achieve-label">?</div>
+                        </div>
+                        <div class="achievement-item glass-card locked" title="Locked">
+                            <div class="achieve-icon">🔒</div>
+                            <div class="achieve-label">?</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Quick Access -->
+                <div class="card quick-access-card">
+                    <div class="card-header">
+                        <span class="card-title">Quick Actions</span>
+                    </div>
+                    <div class="quick-actions">
+                        <a href="quiz.html" class="quick-btn glass-card">
+                            <span>🎯</span>
+                            <span>Start Quiz</span>
+                        </a>
+                        <a href="learning.html" class="quick-btn glass-card">
+                            <span>📖</span>
+                            <span>AI Tutor</span>
+                        </a>
+                        <a href="path.html" class="quick-btn glass-card">
+                            <span>🗺️</span>
+                            <span>My Roadmap</span>
+                        </a>
+                        <a href="analytics.html" class="quick-btn glass-card">
+                            <span>📊</span>
+                            <span>Analytics</span>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- AI Chat FAB -->
+    <button class="ai-chat-fab" id="aiFab" title="Ask AI Tutor">🤖</button>
+
+    <!-- AI Chat Modal -->
+    <div class="chat-modal" id="chatModal">
+        <div class="chat-modal-header">
+            <div class="chat-ai-avatar">🧬</div>
+            <div class="chat-ai-info">
+                <div class="chat-ai-name">BioGenAI Tutor</div>
+                <div class="chat-ai-status">Online & Ready</div>
+            </div>
+            <button class="chat-modal-close" id="chatClose">✕</button>
+        </div>
+        <div class="chat-messages" id="chatMessages">
+            <div class="chat-msg ai">
+                <div class="chat-bubble">👋 Hi Arjun! I'm your AI Biotechnology Tutor. Ask me anything about your
+                    current CRISPR module, or any biotech topic!</div>
+            </div>
+        </div>
+        <div class="chat-input-area">
+            <button class="chat-voice-btn" id="voiceBtn" title="Voice Input">🎤</button>
+            <textarea class="chat-input" id="chatInput" rows="1" placeholder="Ask about CRISPR, genetics..."></textarea>
+            <button class="chat-send-btn" id="chatSend">📤</button>
+        </div>
+    </div>
+
+    <script src="js/config.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/api.js"></script>
+    <script src="js/main.js"></script>
+    <script src="js/dashboard.js"></script>
+</body>
+
+</html>

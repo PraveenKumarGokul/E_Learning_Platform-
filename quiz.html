@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Quiz & Assessment – BioGenAI</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Poppins:wght@400;600;700;800&display=swap"
+        rel="stylesheet" />
+    <link rel="stylesheet" href="styles/main.css" />
+    <link rel="stylesheet" href="styles/dashboard.css" />
+    <link rel="stylesheet" href="styles/quiz.css" />
+</head>
+
+<body>
+    <div class="notification-container" id="notifContainer"></div>
+
+    <nav class="navbar" id="navbar">
+        <div class="nav-container">
+            <a href="index.html" class="nav-logo">
+                <div class="logo-icon"><svg viewBox="0 0 40 40" fill="none">
+                        <circle cx="20" cy="20" r="18" stroke="url(#lg1)" stroke-width="2" />
+                        <path d="M14 12 Q20 8 26 12 L26 20 Q20 24 14 20 Z" fill="url(#lg1)" opacity="0.6" />
+                        <path d="M14 20 Q20 16 26 20 L26 28 Q20 32 14 28 Z" fill="url(#lg2)" opacity="0.8" />
+                        <defs>
+                            <linearGradient id="lg1" x1="0%" y1="0%" x2="100%" y2="100%">
+                                <stop offset="0%" stop-color="#00fff0" />
+                                <stop offset="100%" stop-color="#7c3aed" />
+                            </linearGradient>
+                            <linearGradient id="lg2" x1="0%" y1="0%" x2="100%" y2="100%">
+                                <stop offset="0%" stop-color="#10b981" />
+                                <stop offset="100%" stop-color="#0ea5e9" />
+                            </linearGradient>
+                        </defs>
+                    </svg></div>
+                <span class="logo-text">BioGen<span class="logo-accent">AI</span></span>
+            </a>
+            <div class="nav-right">
+                <button class="theme-toggle" id="themeToggle"><span class="theme-icon sun">☀️</span><span
+                        class="theme-icon moon">🌙</span></button>
+                <div class="nav-user-avatar">AK</div>
+                <button class="hamburger" id="hamburger"><span></span><span></span><span></span></button>
+            </div>
+        </div>
+    </nav>
+
+    <div class="app-layout">
+        <aside class="sidebar" id="sidebar">
+            <nav class="sidebar-nav">
+                <div class="sidebar-section-label">Main</div>
+                <a href="dashboard.html" class="nav-item"><span class="nav-icon">🏠</span>Dashboard</a>
+                <a href="path.html" class="nav-item"><span class="nav-icon">🗺️</span>Learning Path</a>
+                <a href="learning.html" class="nav-item"><span class="nav-icon">📚</span>AI Tutor</a>
+                <a href="quiz.html" class="nav-item active"><span class="nav-icon">🎯</span>Quiz &amp; Assessment<span
+                        class="nav-badge">3</span></a>
+                <a href="analytics.html" class="nav-item"><span class="nav-icon">📊</span>Analytics</a>
+                <div class="sidebar-section-label">Tools</div>
+                <a href="#" class="nav-item"><span class="nav-icon">📄</span>Download Notes</a>
+                <a href="#" class="nav-item"><span class="nav-icon">🏆</span>Achievements</a>
+                <a href="settings.html" class="nav-item"><span class="nav-icon">⚙️</span>Settings</a>
+            </nav>
+            <div class="sidebar-bottom">
+                <div class="xp-info">
+                    <div class="flex justify-between items-center mb-8 text-sm"><span class="text-muted">Level
+                            7</span><span class="text-cyan font-semibold">2,450 XP</span></div>
+                    <div class="xp-bar-container">
+                        <div class="xp-bar-fill" style="width: 68%"></div>
+                    </div>
+                </div>
+                <div class="user-profile" style="margin-top: 12px;">
+                    <div class="user-avatar" id="sideUserAvatar">BG</div>
+                    <div class="user-info">
+                        <div class="user-name" id="sideUserName">Learner</div>
+                        <div class="user-level" id="sideUserLevel">Signed in</div>
+                    </div>
+                </div>
+            </div>
+        </aside>
+
+        <main class="main-content" id="mainContent">
+            <!-- Quiz Selection Screen -->
+            <div id="quizSelectScreen">
+                <div class="page-title-row mb-24">
+                    <div>
+                        <h1>🎯 Quiz &amp; Assessment</h1>
+                        <p class="text-secondary mt-8">AI-generated adaptive quizzes tailored to your knowledge level.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="quiz-types-grid">
+                    <div class="quiz-type-card glass-card" onclick="startQuiz('mcq')">
+                        <div class="quiz-type-icon neon-cyan">🔤</div>
+                        <h3>MCQ Quiz</h3>
+                        <p class="text-secondary text-sm">Multiple choice questions across all topics</p>
+                        <div class="quiz-meta">
+                            <span class="badge badge-green">10 Questions</span>
+                            <span class="badge badge-blue">15 Minutes</span>
+                        </div>
+                    </div>
+                    <div class="quiz-type-card glass-card" onclick="startQuiz('truefalse')">
+                        <div class="quiz-type-icon neon-green">✅</div>
+                        <h3>True / False</h3>
+                        <p class="text-secondary text-sm">Quick concept verification quiz</p>
+                        <div class="quiz-meta">
+                            <span class="badge badge-green">15 Questions</span>
+                            <span class="badge badge-blue">10 Minutes</span>
+                        </div>
+                    </div>
+                    <div class="quiz-type-card glass-card" onclick="startQuiz('scenario')">
+                        <div class="quiz-type-icon neon-purple">🧪</div>
+                        <h3>Scenario-Based</h3>
+                        <p class="text-secondary text-sm">Real-world lab scenarios to analyze</p>
+                        <div class="quiz-meta">
+                            <span class="badge badge-purple">5 Scenarios</span>
+                            <span class="badge badge-blue">20 Minutes</span>
+                        </div>
+                    </div>
+                    <div class="quiz-type-card glass-card" onclick="startQuiz('casestudy')">
+                        <div class="quiz-type-icon"
+                            style="background: rgba(236,72,153,0.1); border: 1px solid rgba(236,72,153,0.25);">📋</div>
+                        <h3>Case Study</h3>
+                        <p class="text-secondary text-sm">Deep analysis of bioscience case studies</p>
+                        <div class="quiz-meta">
+                            <span class="badge badge-purple">3 Cases</span>
+                            <span class="badge badge-blue">25 Minutes</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Recent Quiz Results -->
+                <div class="card mt-24">
+                    <div class="card-header">
+                        <span class="card-title">📈 Recent Quiz Performance</span>
+                        <a href="analytics.html" class="text-sm text-cyan">Full Analytics</a>
+                    </div>
+                    <div class="recent-quiz-list">
+                        <div class="recent-quiz-item">
+                            <div class="quiz-icon-sm">🧬</div>
+                            <div>
+                                <div class="font-semibold text-sm">Cell Biology – MCQ</div>
+                                <div class="text-xs text-muted">2 days ago • 10 questions</div>
+                            </div>
+                            <div class="quiz-score-badge score-high">92%</div>
+                        </div>
+                        <div class="recent-quiz-item">
+                            <div class="quiz-icon-sm">✂️</div>
+                            <div>
+                                <div class="font-semibold text-sm">CRISPR – True/False</div>
+                                <div class="text-xs text-muted">4 days ago • 15 questions</div>
+                            </div>
+                            <div class="quiz-score-badge score-mid">74%</div>
+                        </div>
+                        <div class="recent-quiz-item">
+                            <div class="quiz-icon-sm">💊</div>
+                            <div>
+                                <div class="font-semibold text-sm">Drug Discovery – Scenario</div>
+                                <div class="text-xs text-muted">1 week ago • 5 scenarios</div>
+                            </div>
+                            <div class="quiz-score-badge score-low">60%</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Quiz Active Screen (hidden initially) -->
+            <div id="quizActiveScreen" style="display:none">
+                <!-- Timer Bar -->
+                <div class="quiz-timer-bar glass-card" id="quizTimerBar">
+                    <div class="quiz-timer-info">
+                        <span class="quiz-title-text" id="quizTitleText">MCQ Quiz</span>
+                        <div class="timer-display" id="timerDisplay">
+                            <span class="timer-icon">⏱️</span>
+                            <span id="timerText">14:59</span>
+                        </div>
+                    </div>
+                    <div class="quiz-timer-progress">
+                        <div class="progress-bar" style="height: 6px;">
+                            <div class="progress-fill" id="timerProgressFill"
+                                style="width: 100%; background: var(--grad-green);"></div>
+                        </div>
+                    </div>
+                    <div class="quiz-question-count">
+                        Question <span id="currentQNum">1</span> of <span id="totalQNum">10</span>
+                    </div>
+                </div>
+
+                <!-- Question Card -->
+                <div class="question-card glass-card" id="questionCard">
+                    <div class="question-type-badge" id="questionTypeBadge">
+                        <span class="badge badge-cyan">MCQ</span>
+                    </div>
+                    <div class="question-text" id="questionText">Loading question...</div>
+                    <div class="answer-options" id="answerOptions"></div>
+                    <button class="btn btn-primary mt-24" id="submitAnswerBtn" style="display:none"
+                        onclick="submitAnswer()">Submit Answer →</button>
+                </div>
+
+                <!-- Feedback Card (hidden) -->
+                <div class="feedback-card glass-card" id="feedbackCard" style="display:none">
+                    <div class="feedback-header" id="feedbackHeader"></div>
+                    <div class="feedback-explanation" id="feedbackExplanation"></div>
+                    <button class="btn btn-primary" id="nextQuestionBtn" onclick="nextQuestion()">Next Question
+                        →</button>
+                </div>
+            </div>
+
+            <!-- Quiz Results Screen (hidden) -->
+            <div id="quizResultScreen" style="display:none">
+                <div class="results-screen">
+                    <div class="results-hero glass-card">
+                        <div class="results-emoji" id="resultsEmoji">🏆</div>
+                        <h1 id="resultsTitle">Excellent Work!</h1>
+                        <div class="score-display">
+                            <div class="score-big" id="scoreBig">0</div>
+                            <div class="score-label">/ 100</div>
+                        </div>
+                        <div class="score-sub" id="scoreSubtext"></div>
+                        <div class="results-stats">
+                            <div class="res-stat">
+                                <div class="res-stat-val text-green" id="resCorrect">0</div>
+                                <div class="text-xs text-muted">Correct</div>
+                            </div>
+                            <div class="res-stat">
+                                <div class="res-stat-val text-purple" id="resWrong">0</div>
+                                <div class="text-xs text-muted">Wrong</div>
+                            </div>
+                            <div class="res-stat">
+                                <div class="res-stat-val text-cyan" id="resXP">+0</div>
+                                <div class="text-xs text-muted">XP Earned</div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="results-actions">
+                        <button class="btn btn-ghost" onclick="showQuizSelect()">← Back to Quizzes</button>
+                        <button class="btn btn-primary" onclick="startQuiz('mcq')">Try Again →</button>
+                        <a href="analytics.html" class="btn btn-secondary">View Analytics</a>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <button class="ai-chat-fab" id="aiFab">🤖</button>
+    <div class="chat-modal" id="chatModal">
+        <div class="chat-modal-header">
+            <div class="chat-ai-avatar">🧬</div>
+            <div class="chat-ai-info">
+                <div class="chat-ai-name">BioGenAI Tutor</div>
+                <div class="chat-ai-status">Online</div>
+            </div>
+            <button class="chat-modal-close" id="chatClose">✕</button>
+        </div>
+        <div class="chat-messages" id="chatMessages">
+            <div class="chat-msg ai">
+                <div class="chat-bubble">I can help explain any quiz answers! Ask away 🎯</div>
+            </div>
+        </div>
+        <div class="chat-input-area">
+            <button class="chat-voice-btn" id="voiceBtn">🎤</button>
+            <textarea class="chat-input" id="chatInput" rows="1" placeholder="Ask about quiz topics..."></textarea>
+            <button class="chat-send-btn" id="chatSend">📤</button>
+        </div>
+    </div>
+
+    <script src="js/config.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/api.js"></script>
+    <script src="js/main.js"></script>
+    <script src="js/quiz.js"></script>
+</body>
+
+</html>

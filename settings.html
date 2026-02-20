@@ -1,0 +1,487 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Settings – BioGenAI</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Poppins:wght@400;600;700;800&display=swap"
+        rel="stylesheet" />
+    <link rel="stylesheet" href="styles/main.css" />
+    <link rel="stylesheet" href="styles/dashboard.css" />
+    <link rel="stylesheet" href="styles/settings.css" />
+</head>
+
+<body>
+    <div class="notification-container" id="notifContainer"></div>
+
+    <div class="page-transition" id="pageTransition">
+        <div class="page-transition-logo">BioGen<span class="logo-accent">AI</span></div>
+    </div>
+
+    <nav class="navbar" id="navbar">
+        <div class="nav-container">
+            <a href="index.html" class="nav-logo">
+                <div class="logo-icon">
+                    <svg viewBox="0 0 40 40" fill="none">
+                        <circle cx="20" cy="20" r="18" stroke="url(#lg1)" stroke-width="2" />
+                        <path d="M14 12 Q20 8 26 12 L26 20 Q20 24 14 20 Z" fill="url(#lg1)" opacity="0.6" />
+                        <path d="M14 20 Q20 16 26 20 L26 28 Q20 32 14 28 Z" fill="url(#lg2)" opacity="0.8" />
+                        <defs>
+                            <linearGradient id="lg1" x1="0%" y1="0%" x2="100%" y2="100%">
+                                <stop offset="0%" stop-color="#00fff0" />
+                                <stop offset="100%" stop-color="#7c3aed" />
+                            </linearGradient>
+                            <linearGradient id="lg2" x1="0%" y1="0%" x2="100%" y2="100%">
+                                <stop offset="0%" stop-color="#10b981" />
+                                <stop offset="100%" stop-color="#0ea5e9" />
+                            </linearGradient>
+                        </defs>
+                    </svg>
+                </div>
+                <span class="logo-text">BioGen<span class="logo-accent">AI</span></span>
+            </a>
+            <div class="nav-right">
+                <button class="theme-toggle" id="themeToggle" aria-label="Toggle theme">
+                    <span class="theme-icon sun">☀️</span>
+                    <span class="theme-icon moon">🌙</span>
+                </button>
+                <a href="profile.html" class="nav-user-avatar" id="navUserAvatar" title="Profile">BG</a>
+                <button class="hamburger" id="hamburger"><span></span><span></span><span></span></button>
+            </div>
+        </div>
+    </nav>
+
+    <div class="app-layout">
+        <aside class="sidebar" id="sidebar">
+            <nav class="sidebar-nav">
+                <div class="sidebar-section-label">Main</div>
+                <a href="dashboard.html" class="nav-item"><span class="nav-icon">🏠</span>Dashboard</a>
+                <a href="path.html" class="nav-item"><span class="nav-icon">🗺️</span>Learning Path</a>
+                <a href="learning.html" class="nav-item"><span class="nav-icon">📚</span>AI Tutor</a>
+                <a href="quiz.html" class="nav-item"><span class="nav-icon">🎯</span>Quiz &amp; Assessment<span
+                        class="nav-badge">3</span></a>
+                <a href="analytics.html" class="nav-item"><span class="nav-icon">📊</span>Analytics</a>
+                <div class="sidebar-section-label">Tools</div>
+                <a href="learning.html" class="nav-item" id="downloadNotesBtn"><span class="nav-icon">📄</span>Download
+                    Notes</a>
+                <a href="#" class="nav-item"><span class="nav-icon">🏆</span>Achievements</a>
+                <a href="settings.html" class="nav-item active"><span class="nav-icon">⚙️</span>Settings</a>
+            </nav>
+            <div class="sidebar-bottom">
+                <div class="xp-info">
+                    <div class="flex justify-between items-center mb-8 text-sm">
+                        <span class="text-muted">Level 7 – Biologist</span>
+                        <span class="text-cyan font-semibold">2,450 XP</span>
+                    </div>
+                    <div class="xp-bar-container">
+                        <div class="xp-bar-fill" style="width: 68%"></div>
+                    </div>
+                    <div class="flex justify-between mt-8 text-xs text-muted">
+                        <span>2,450</span>
+                        <span>3,600 to Level 8</span>
+                    </div>
+                </div>
+                <div class="user-profile" style="margin-top: 12px;">
+                    <div class="user-avatar" id="sideUserAvatar">BG</div>
+                    <div class="user-info">
+                        <div class="user-name" id="sideUserName">Learner</div>
+                        <div class="user-level" id="sideUserLevel">Signed in</div>
+                    </div>
+                </div>
+            </div>
+        </aside>
+
+        <main class="main-content" id="mainContent">
+            <div class="settings-page">
+                <div class="settings-header">
+                    <h1>⚙️ Settings</h1>
+                    <p class="text-secondary">Manage your preferences and account settings</p>
+                </div>
+
+                <div class="settings-layout">
+                    <nav class="settings-nav">
+                        <button class="settings-nav-btn active" data-section="appearance">🎨 Appearance</button>
+                        <button class="settings-nav-btn" data-section="notifications">🔔 Notifications</button>
+                        <button class="settings-nav-btn" data-section="learning">📚 Learning</button>
+                        <button class="settings-nav-btn" data-section="account">👤 Account</button>
+                        <button class="settings-nav-btn" data-section="privacy">🔒 Privacy & Data</button>
+                    </nav>
+
+                    <div class="settings-content">
+
+                        <!-- Appearance -->
+                        <section class="settings-section active" id="section-appearance">
+                            <h2 class="settings-section-title">Appearance</h2>
+
+                            <div class="settings-card">
+                                <div class="settings-row">
+                                    <div class="settings-label">
+                                        <span class="settings-label-title">Theme</span>
+                                        <span class="settings-label-desc">Choose between dark and light mode</span>
+                                    </div>
+                                    <div class="theme-selector">
+                                        <button class="theme-opt active" id="themeDark" onclick="setTheme('dark')">🌙
+                                            Dark</button>
+                                        <button class="theme-opt" id="themeLight" onclick="setTheme('light')">☀️
+                                            Light</button>
+                                    </div>
+                                </div>
+
+                                <div class="settings-divider"></div>
+
+                                <div class="settings-row">
+                                    <div class="settings-label">
+                                        <span class="settings-label-title">Accent Color</span>
+                                        <span class="settings-label-desc">Personalize your neon accent color</span>
+                                    </div>
+                                    <div class="color-picker-row">
+                                        <button class="color-swatch active" style="background:#00fff0" data-color="cyan"
+                                            title="Cyan" onclick="setAccent('cyan', this)"></button>
+                                        <button class="color-swatch" style="background:#10b981" data-color="green"
+                                            title="Green" onclick="setAccent('green', this)"></button>
+                                        <button class="color-swatch" style="background:#7c3aed" data-color="purple"
+                                            title="Purple" onclick="setAccent('purple', this)"></button>
+                                        <button class="color-swatch" style="background:#0ea5e9" data-color="blue"
+                                            title="Blue" onclick="setAccent('blue', this)"></button>
+                                        <button class="color-swatch" style="background:#ec4899" data-color="pink"
+                                            title="Pink" onclick="setAccent('pink', this)"></button>
+                                    </div>
+                                </div>
+
+                                <div class="settings-divider"></div>
+
+                                <div class="settings-row">
+                                    <div class="settings-label">
+                                        <span class="settings-label-title">Reduce Animations</span>
+                                        <span class="settings-label-desc">Minimize motion effects across the app</span>
+                                    </div>
+                                    <label class="toggle-switch">
+                                        <input type="checkbox" id="reduceMotion"
+                                            onchange="savePref('reduceMotion', this.checked)">
+                                        <span class="toggle-track"></span>
+                                    </label>
+                                </div>
+
+                                <div class="settings-divider"></div>
+
+                                <div class="settings-row">
+                                    <div class="settings-label">
+                                        <span class="settings-label-title">Compact Sidebar</span>
+                                        <span class="settings-label-desc">Show icons only in the sidebar</span>
+                                    </div>
+                                    <label class="toggle-switch">
+                                        <input type="checkbox" id="compactSidebar"
+                                            onchange="savePref('compactSidebar', this.checked)">
+                                        <span class="toggle-track"></span>
+                                    </label>
+                                </div>
+                            </div>
+                        </section>
+
+                        <!-- Notifications -->
+                        <section class="settings-section" id="section-notifications">
+                            <h2 class="settings-section-title">Notifications</h2>
+
+                            <div class="settings-card">
+                                <div class="settings-row">
+                                    <div class="settings-label">
+                                        <span class="settings-label-title">Daily Study Reminder</span>
+                                        <span class="settings-label-desc">Get reminded to study every day</span>
+                                    </div>
+                                    <label class="toggle-switch">
+                                        <input type="checkbox" id="dailyReminder" checked
+                                            onchange="savePref('dailyReminder', this.checked)">
+                                        <span class="toggle-track"></span>
+                                    </label>
+                                </div>
+
+                                <div class="settings-divider"></div>
+
+                                <div class="settings-row">
+                                    <div class="settings-label">
+                                        <span class="settings-label-title">Quiz Results</span>
+                                        <span class="settings-label-desc">Notify when quiz analysis is ready</span>
+                                    </div>
+                                    <label class="toggle-switch">
+                                        <input type="checkbox" id="quizNotif" checked
+                                            onchange="savePref('quizNotif', this.checked)">
+                                        <span class="toggle-track"></span>
+                                    </label>
+                                </div>
+
+                                <div class="settings-divider"></div>
+
+                                <div class="settings-row">
+                                    <div class="settings-label">
+                                        <span class="settings-label-title">Achievement Unlocked</span>
+                                        <span class="settings-label-desc">Get notified when you earn badges</span>
+                                    </div>
+                                    <label class="toggle-switch">
+                                        <input type="checkbox" id="achieveNotif" checked
+                                            onchange="savePref('achieveNotif', this.checked)">
+                                        <span class="toggle-track"></span>
+                                    </label>
+                                </div>
+
+                                <div class="settings-divider"></div>
+
+                                <div class="settings-row">
+                                    <div class="settings-label">
+                                        <span class="settings-label-title">AI Suggestions</span>
+                                        <span class="settings-label-desc">Receive personalized learning tips</span>
+                                    </div>
+                                    <label class="toggle-switch">
+                                        <input type="checkbox" id="aiSuggestNotif" checked
+                                            onchange="savePref('aiSuggestNotif', this.checked)">
+                                        <span class="toggle-track"></span>
+                                    </label>
+                                </div>
+
+                                <div class="settings-divider"></div>
+
+                                <div class="settings-row">
+                                    <div class="settings-label">
+                                        <span class="settings-label-title">Reminder Time</span>
+                                        <span class="settings-label-desc">When to send your daily nudge</span>
+                                    </div>
+                                    <select class="settings-select" id="reminderTime"
+                                        onchange="savePref('reminderTime', this.value)">
+                                        <option value="08:00">8:00 AM</option>
+                                        <option value="10:00">10:00 AM</option>
+                                        <option value="18:00" selected>6:00 PM</option>
+                                        <option value="20:00">8:00 PM</option>
+                                        <option value="21:00">9:00 PM</option>
+                                    </select>
+                                </div>
+                            </div>
+                        </section>
+
+                        <!-- Learning -->
+                        <section class="settings-section" id="section-learning">
+                            <h2 class="settings-section-title">Learning Preferences</h2>
+
+                            <div class="settings-card">
+                                <div class="settings-row">
+                                    <div class="settings-label">
+                                        <span class="settings-label-title">AI Explanation Level</span>
+                                        <span class="settings-label-desc">How detailed should AI explanations be?</span>
+                                    </div>
+                                    <select class="settings-select" id="explainLevel"
+                                        onchange="savePref('explainLevel', this.value)">
+                                        <option value="beginner">Beginner — Simple & visual</option>
+                                        <option value="intermediate" selected>Intermediate — Balanced</option>
+                                        <option value="advanced">Advanced — Technical depth</option>
+                                    </select>
+                                </div>
+
+                                <div class="settings-divider"></div>
+
+                                <div class="settings-row">
+                                    <div class="settings-label">
+                                        <span class="settings-label-title">Typing Speed</span>
+                                        <span class="settings-label-desc">Speed of AI text animation</span>
+                                    </div>
+                                    <select class="settings-select" id="typingSpeed"
+                                        onchange="savePref('typingSpeed', this.value)">
+                                        <option value="fast">Fast</option>
+                                        <option value="normal" selected>Normal</option>
+                                        <option value="slow">Slow</option>
+                                        <option value="instant">Instant</option>
+                                    </select>
+                                </div>
+
+                                <div class="settings-divider"></div>
+
+                                <div class="settings-row">
+                                    <div class="settings-label">
+                                        <span class="settings-label-title">Daily Study Goal</span>
+                                        <span class="settings-label-desc">Hours you want to study per day</span>
+                                    </div>
+                                    <select class="settings-select" id="studyGoal"
+                                        onchange="savePref('studyGoal', this.value)">
+                                        <option value="0.5">30 minutes</option>
+                                        <option value="1" selected>1 hour</option>
+                                        <option value="2">2 hours</option>
+                                        <option value="3">3 hours</option>
+                                    </select>
+                                </div>
+
+                                <div class="settings-divider"></div>
+
+                                <div class="settings-row">
+                                    <div class="settings-label">
+                                        <span class="settings-label-title">Auto-generate Flashcards</span>
+                                        <span class="settings-label-desc">Automatically create flashcards after each
+                                            chapter</span>
+                                    </div>
+                                    <label class="toggle-switch">
+                                        <input type="checkbox" id="autoFlash"
+                                            onchange="savePref('autoFlash', this.checked)">
+                                        <span class="toggle-track"></span>
+                                    </label>
+                                </div>
+
+                                <div class="settings-divider"></div>
+
+                                <div class="settings-row">
+                                    <div class="settings-label">
+                                        <span class="settings-label-title">Sound Effects</span>
+                                        <span class="settings-label-desc">Play sounds on XP gain and achievements</span>
+                                    </div>
+                                    <label class="toggle-switch">
+                                        <input type="checkbox" id="soundFx" checked
+                                            onchange="savePref('soundFx', this.checked)">
+                                        <span class="toggle-track"></span>
+                                    </label>
+                                </div>
+                            </div>
+                        </section>
+
+                        <!-- Account -->
+                        <section class="settings-section" id="section-account">
+                            <h2 class="settings-section-title">Account</h2>
+
+                            <div class="settings-card">
+                                <div class="settings-row">
+                                    <div class="settings-label">
+                                        <span class="settings-label-title">Display Name</span>
+                                        <span class="settings-label-desc">Your name shown across the platform</span>
+                                    </div>
+                                    <div class="settings-input-group">
+                                        <input type="text" class="settings-input" id="displayName"
+                                            placeholder="Your name" />
+                                        <button class="btn btn-ghost btn-sm" onclick="saveDisplayName()">Save</button>
+                                    </div>
+                                </div>
+
+                                <div class="settings-divider"></div>
+
+                                <div class="settings-row">
+                                    <div class="settings-label">
+                                        <span class="settings-label-title">Learning Level</span>
+                                        <span class="settings-label-desc">Your current expertise in biotechnology</span>
+                                    </div>
+                                    <select class="settings-select" id="learnerLevel"
+                                        onchange="savePref('learnerLevel', this.value)">
+                                        <option value="beginner">Beginner</option>
+                                        <option value="intermediate" selected>Intermediate</option>
+                                        <option value="advanced">Advanced</option>
+                                        <option value="researcher">Researcher</option>
+                                    </select>
+                                </div>
+
+                                <div class="settings-divider"></div>
+
+                                <div class="settings-row">
+                                    <div class="settings-label">
+                                        <span class="settings-label-title">Reset Progress</span>
+                                        <span class="settings-label-desc text-danger">Clear all learning progress and
+                                            XP</span>
+                                    </div>
+                                    <button class="btn btn-danger btn-sm" onclick="confirmReset()">Reset</button>
+                                </div>
+
+                                <div class="settings-divider"></div>
+
+                                <div class="settings-row">
+                                    <div class="settings-label">
+                                        <span class="settings-label-title">Sign Out</span>
+                                        <span class="settings-label-desc">Log out of your account</span>
+                                    </div>
+                                    <button class="btn btn-ghost btn-sm" onclick="signOut()">Sign Out</button>
+                                </div>
+                            </div>
+                        </section>
+
+                        <!-- Privacy -->
+                        <section class="settings-section" id="section-privacy">
+                            <h2 class="settings-section-title">Privacy &amp; Data</h2>
+
+                            <div class="settings-card">
+                                <div class="settings-row">
+                                    <div class="settings-label">
+                                        <span class="settings-label-title">Analytics Tracking</span>
+                                        <span class="settings-label-desc">Help improve BioGenAI with usage data</span>
+                                    </div>
+                                    <label class="toggle-switch">
+                                        <input type="checkbox" id="analyticsTrack" checked
+                                            onchange="savePref('analyticsTrack', this.checked)">
+                                        <span class="toggle-track"></span>
+                                    </label>
+                                </div>
+
+                                <div class="settings-divider"></div>
+
+                                <div class="settings-row">
+                                    <div class="settings-label">
+                                        <span class="settings-label-title">Save Chat History</span>
+                                        <span class="settings-label-desc">Store AI conversations for context</span>
+                                    </div>
+                                    <label class="toggle-switch">
+                                        <input type="checkbox" id="saveChatHistory" checked
+                                            onchange="savePref('saveChatHistory', this.checked)">
+                                        <span class="toggle-track"></span>
+                                    </label>
+                                </div>
+
+                                <div class="settings-divider"></div>
+
+                                <div class="settings-row">
+                                    <div class="settings-label">
+                                        <span class="settings-label-title">Export My Data</span>
+                                        <span class="settings-label-desc">Download all your learning data as JSON</span>
+                                    </div>
+                                    <button class="btn btn-ghost btn-sm" onclick="exportData()">Export</button>
+                                </div>
+
+                                <div class="settings-divider"></div>
+
+                                <div class="settings-row">
+                                    <div class="settings-label">
+                                        <span class="settings-label-title">Clear Chat History</span>
+                                        <span class="settings-label-desc">Permanently delete all AI conversations</span>
+                                    </div>
+                                    <button class="btn btn-danger btn-sm" onclick="clearChat()">Clear</button>
+                                </div>
+                            </div>
+                        </section>
+
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <button class="ai-chat-fab" id="aiFab" title="Ask AI Tutor">🤖</button>
+    <div class="chat-modal" id="chatModal">
+        <div class="chat-modal-header">
+            <div class="chat-ai-avatar">🧬</div>
+            <div class="chat-ai-info">
+                <div class="chat-ai-name">BioGenAI Tutor</div>
+                <div class="chat-ai-status">Online &amp; Ready</div>
+            </div>
+            <button class="chat-modal-close" id="chatClose">✕</button>
+        </div>
+        <div class="chat-messages" id="chatMessages">
+            <div class="chat-msg ai">
+                <div class="chat-bubble">⚙️ Need help with settings? Ask me anything!</div>
+            </div>
+        </div>
+        <div class="chat-input-area">
+            <button class="chat-voice-btn" id="voiceBtn">🎤</button>
+            <textarea class="chat-input" id="chatInput" rows="1" placeholder="Ask about features..."></textarea>
+            <button class="chat-send-btn" id="chatSend">📤</button>
+        </div>
+    </div>
+
+    <script src="js/config.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/api.js"></script>
+    <script src="js/main.js"></script>
+    <script src="js/settings.js"></script>
+</body>
+
+</html>

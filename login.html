@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sign In – BioGenAI</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Poppins:wght@300;400;500;600;700;800;900&display=swap"
+    rel="stylesheet" />
+  <link rel="stylesheet" href="styles/main.css" />
+  <link rel="stylesheet" href="styles/landing.css" />
+  <style>
+    .auth-layout {
+      min-height: 100vh;
+      display: grid;
+      grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+      gap: 3rem;
+      padding: 3rem 5vw;
+      align-items: center;
+    }
+    @media (max-width: 900px) {
+      .auth-layout {
+        grid-template-columns: minmax(0, 1fr);
+        padding: 2.5rem 1.5rem;
+      }
+      .auth-hero {
+        display: none;
+      }
+    }
+    .auth-hero-title {
+      font-size: clamp(2.3rem, 4vw, 3rem);
+      font-weight: 800;
+      margin-bottom: 1rem;
+    }
+    .auth-hero-sub {
+      font-size: 1rem;
+      max-width: 32rem;
+      color: var(--muted);
+    }
+    .auth-card {
+      max-width: 420px;
+      margin-left: auto;
+      background: radial-gradient(circle at top, rgba(59,130,246,0.25), transparent 55%),
+                  radial-gradient(circle at bottom, rgba(16,185,129,0.16), transparent 60%),
+                  rgba(15,23,42,0.9);
+      border-radius: 1.75rem;
+      padding: 2rem 2.25rem;
+      border: 1px solid rgba(148,163,184,0.3);
+      box-shadow: 0 30px 80px rgba(15,23,42,0.9);
+    }
+    .auth-title {
+      font-size: 1.4rem;
+      font-weight: 600;
+      margin-bottom: 0.25rem;
+    }
+    .auth-subtitle {
+      font-size: 0.9rem;
+      color: var(--muted);
+      margin-bottom: 1.75rem;
+    }
+    .auth-label {
+      font-size: 0.85rem;
+      font-weight: 500;
+      color: var(--muted);
+      margin-bottom: 0.4rem;
+      display: block;
+    }
+    .auth-input {
+      width: 100%;
+      border-radius: 999px;
+      border: 1px solid rgba(148,163,184,0.4);
+      background: rgba(15,23,42,0.9);
+      padding: 0.7rem 1rem;
+      font-size: 0.95rem;
+      color: #e5e7eb;
+      outline: none;
+      transition: border-color 0.16s ease, box-shadow 0.16s ease, background 0.16s ease;
+    }
+    .auth-input::placeholder {
+      color: rgba(148,163,184,0.8);
+    }
+    .auth-input:focus {
+      border-color: #38bdf8;
+      box-shadow: 0 0 0 1px rgba(56,189,248,0.7), 0 0 0 12px rgba(56,189,248,0.12);
+      background: rgba(15,23,42,0.98);
+    }
+    .auth-field {
+      margin-bottom: 1.1rem;
+    }
+    .auth-footer {
+      margin-top: 1.6rem;
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+    .auth-footer a {
+      color: #38bdf8;
+      text-decoration: none;
+    }
+    .auth-footer a:hover {
+      text-decoration: underline;
+    }
+    .auth-btn {
+      margin-top: 0.75rem;
+      width: 100%;
+    }
+  </style>
+</head>
+<body>
+  <nav class="navbar" id="navbar">
+    <div class="nav-container">
+      <a href="index.html" class="nav-logo">
+        <div class="logo-icon">
+          <svg viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <circle cx="20" cy="20" r="18" stroke="url(#logoGrad)" stroke-width="2" />
+            <path d="M14 12 Q20 8 26 12 L26 20 Q20 24 14 20 Z" fill="url(#logoGrad)" opacity="0.6" />
+            <path d="M14 20 Q20 16 26 20 L26 28 Q20 32 14 28 Z" fill="url(#logoGrad2)" opacity="0.8" />
+            <defs>
+              <linearGradient id="logoGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#00fff0" />
+                <stop offset="100%" stop-color="#7c3aed" />
+              </linearGradient>
+              <linearGradient id="logoGrad2" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#10b981" />
+                <stop offset="100%" stop-color="#0ea5e9" />
+              </linearGradient>
+            </defs>
+          </svg>
+        </div>
+        <span class="logo-text">BioGen<span class="logo-accent">AI</span></span>
+      </a>
+    </div>
+  </nav>
+
+  <div class="auth-layout">
+    <section class="auth-hero">
+      <div class="hero-badge">
+        <span class="badge-dot"></span>
+        <span>LLM-Powered Biotechnology Mentor</span>
+      </div>
+      <h1 class="auth-hero-title">
+        Welcome back,<br />
+        future scientist.
+      </h1>
+      <p class="auth-hero-sub">
+        Sign in with your name so we can personalize your dashboard, progress analytics, and AI tutor experience.
+      </p>
+    </section>
+
+    <section class="auth-card glass-card">
+      <h2 class="auth-title">Sign in to BioGenAI</h2>
+      <p class="auth-subtitle">Use your name so your profile, progress, and AI insights stay in sync.</p>
+
+      <form id="loginForm">
+        <div class="auth-field">
+          <label class="auth-label" for="displayName">Full name</label>
+          <input id="displayName" class="auth-input" type="text" placeholder="e.g. Arjun Kumar"
+            autocomplete="name" required />
+        </div>
+        <button type="submit" class="btn btn-primary auth-btn">
+          Continue to dashboard →
+        </button>
+      </form>
+
+      <div class="auth-footer">
+        By continuing, you agree to a personalized BioGenAI experience. You can change your display name from your
+        profile at any time.
+      </div>
+    </section>
+  </div>
+
+  <script src="js/config.js"></script>
+  <script src="js/auth.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const form = document.getElementById('loginForm');
+      const nameInput = document.getElementById('displayName');
+
+      // If a user already exists, pre-fill and allow quick continue
+      if (window.AUTH?.getCurrentUser) {
+        const existing = window.AUTH.getCurrentUser();
+        if (existing?.name) {
+          nameInput.value = existing.name;
+        }
+      }
+
+      form.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const name = nameInput.value.trim();
+        if (!name) {
+          nameInput.focus();
+          return;
+        }
+        const user = window.AUTH?.setCurrentUser
+          ? window.AUTH.setCurrentUser(name)
+          : null;
+
+        // Small UX touch: remember last name in session
+        sessionStorage.setItem('bioai_last_login_name', user?.name || name);
+
+        window.location.href = 'dashboard.html';
+      });
+    });
+  </script>
+</body>
+</html>
+

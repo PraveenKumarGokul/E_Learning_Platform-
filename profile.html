@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Profile – BioGenAI</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Poppins:wght@400;600;700;800&display=swap"
+    rel="stylesheet" />
+  <link rel="stylesheet" href="styles/main.css" />
+  <link rel="stylesheet" href="styles/dashboard.css" />
+</head>
+<body>
+  <div class="notification-container" id="notifContainer"></div>
+
+  <nav class="navbar" id="navbar">
+    <div class="nav-container">
+      <a href="index.html" class="nav-logo">
+        <div class="logo-icon">
+          <svg viewBox="0 0 40 40" fill="none">
+            <circle cx="20" cy="20" r="18" stroke="url(#lg1)" stroke-width="2" />
+            <path d="M14 12 Q20 8 26 12 L26 20 Q20 24 14 20 Z" fill="url(#lg1)" opacity="0.6" />
+            <path d="M14 20 Q20 16 26 20 L26 28 Q20 32 14 28 Z" fill="url(#lg2)" opacity="0.8" />
+            <defs>
+              <linearGradient id="lg1" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#00fff0" />
+                <stop offset="100%" stop-color="#7c3aed" />
+              </linearGradient>
+              <linearGradient id="lg2" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#10b981" />
+                <stop offset="100%" stop-color="#0ea5e9" />
+              </linearGradient>
+            </defs>
+          </svg>
+        </div>
+        <span class="logo-text">BioGen<span class="logo-accent">AI</span></span>
+      </a>
+      <div class="nav-right">
+        <button class="nav-icon-btn" id="notifBtn" title="Notifications">🔔</button>
+        <button class="theme-toggle" id="themeToggle" aria-label="Toggle theme">
+          <span class="theme-icon sun">☀️</span>
+          <span class="theme-icon moon">🌙</span>
+        </button>
+        <div class="nav-user-avatar" id="navUserAvatar">BG</div>
+      </div>
+    </div>
+  </nav>
+
+  <div class="app-layout">
+    <aside class="sidebar" id="sidebar">
+      <nav class="sidebar-nav">
+        <div class="sidebar-section-label">Main</div>
+        <a href="dashboard.html" class="nav-item">
+          <span class="nav-icon">🏠</span>
+          Dashboard
+        </a>
+        <a href="path.html" class="nav-item">
+          <span class="nav-icon">🗺️</span>
+          Learning Path
+        </a>
+        <a href="learning.html" class="nav-item">
+          <span class="nav-icon">📚</span>
+          AI Tutor
+        </a>
+        <a href="quiz.html" class="nav-item">
+          <span class="nav-icon">🎯</span>
+          Quiz & Assessment
+        </a>
+        <a href="analytics.html" class="nav-item">
+          <span class="nav-icon">📊</span>
+          Analytics
+        </a>
+
+        <div class="sidebar-section-label">Account</div>
+        <a href="profile.html" class="nav-item active">
+          <span class="nav-icon">👤</span>
+          Profile & Settings
+        </a>
+      </nav>
+      <div class="sidebar-bottom">
+        <div class="user-profile" style="margin-top: 12px;">
+          <div class="user-avatar" id="sideUserAvatar">BG</div>
+          <div class="user-info">
+            <div class="user-name" id="sideUserName">Learner</div>
+            <div class="user-level" id="sideUserLevel">Signed in</div>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <main class="main-content">
+      <div class="dashboard-header">
+        <div class="welcome-section">
+          <h1 class="welcome-text">Profile &amp; Settings</h1>
+          <p class="welcome-sub">Manage your BioGenAI identity and session.</p>
+        </div>
+      </div>
+
+      <div class="dashboard-grid">
+        <div class="card profile-main-card">
+          <div class="card-header">
+            <span class="card-title">Your Profile</span>
+          </div>
+          <div class="profile-main-body">
+            <div class="profile-avatar-large" id="profileAvatar">BG</div>
+            <div class="profile-details">
+              <div class="profile-field">
+                <label for="profileName">Display name</label>
+                <input id="profileName" type="text" class="auth-input"
+                  placeholder="Your name" />
+              </div>
+              <div class="profile-meta">
+                <div>
+                  <div class="profile-meta-label">User ID</div>
+                  <div class="profile-meta-value" id="profileUserId">—</div>
+                </div>
+                <div>
+                  <div class="profile-meta-label">Session status</div>
+                  <div class="profile-meta-value" id="profileSessionStatus">Active</div>
+                </div>
+              </div>
+              <div class="profile-actions">
+                <button class="btn btn-primary" id="saveProfileBtn">Save</button>
+                <button class="btn btn-ghost" id="logoutBtn">Log out</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <span class="card-title">Session info</span>
+          </div>
+          <div class="card-body">
+            <p class="text-sm text-muted">
+              Your name is used to personalize greetings, AI recommendations, and to bind your
+              quiz analytics to a consistent user profile.
+            </p>
+            <ul class="mt-4 text-sm text-muted">
+              <li>• Changing your name keeps the same user ID.</li>
+              <li>• Logging out clears your local profile; your server-side data remains under your user ID.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <script src="js/config.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/main.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const nameInput = document.getElementById('profileName');
+      const userIdEl = document.getElementById('profileUserId');
+      const avatarEl = document.getElementById('profileAvatar');
+      const sideAvatarEl = document.getElementById('sideUserAvatar');
+      const sideNameEl = document.getElementById('sideUserName');
+      const navAvatarEl = document.getElementById('navUserAvatar');
+
+      function applyUser(user) {
+        if (!user) return;
+        nameInput.value = user.name;
+        userIdEl.textContent = user.id;
+        const initials = user.initials || 'BG';
+        avatarEl.textContent = initials;
+        sideAvatarEl.textContent = initials;
+        navAvatarEl.textContent = initials;
+        sideNameEl.textContent = user.name;
+      }
+
+      let user = window.AUTH?.getCurrentUser ? window.AUTH.getCurrentUser() : null;
+      if (!user) {
+        // No active session -> redirect to login
+        window.location.href = 'login.html';
+        return;
+      }
+      applyUser(user);
+
+      document.getElementById('saveProfileBtn').addEventListener('click', () => {
+        const newName = nameInput.value.trim();
+        if (!newName) {
+          nameInput.focus();
+          return;
+        }
+        const updated = window.AUTH.setCurrentUser
+          ? window.AUTH.setCurrentUser(newName)
+          : { name: newName, id: user.id, initials: user.initials };
+        applyUser(updated);
+        if (window.showNotif) {
+          showNotif('success', 'Profile updated', 'Your display name has been saved.');
+        }
+      });
+
+      document.getElementById('logoutBtn').addEventListener('click', () => {
+        if (window.AUTH?.logoutUser) {
+          window.AUTH.logoutUser();
+        }
+        if (window.showNotif) {
+          showNotif('info', 'Signed out', 'You have been logged out of BioGenAI.');
+        }
+        setTimeout(() => {
+          window.location.href = 'login.html';
+        }, 400);
+      });
+    });
+  </script>
+</body>
+</html>
+
